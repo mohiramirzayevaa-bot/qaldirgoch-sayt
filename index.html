@@ -54,7 +54,7 @@
         <button class="logo" onclick="openPage('home')"><span class="logo-dot"></span> Qaldirg‘och</button>
         <div class="nav-actions">
             <button class="city-btn" onclick="toggleCity()" id="cityBtn">📍 Hudud: Andijon (Pilot)</button>
-            <a href="https://t.me" target="_blank" class="btn">Telegram Bot</a>
+            <a href="https://t.me/qaldirgoch_edubot" target="_blank" class="btn">Telegram Bot</a>
         </div>
     </div>
 </header>
@@ -65,7 +65,7 @@
                 <span class="hero-badge">Talaba qizlar uchun raqamli ekotizim</span>
                 <h1>Qaldirg‘och</h1>
                 <p class="hero-sub">Xavfsiz turar joy, kovorking va kutubxonalar, xarajat kalkulyatori hamda birinchi 30 kunlik moslashuv yo‘riqnomasi.</p>
-                <a href="https://t.me" target="_blank" class="btn">🚀 @qaldirgoch_edubot ni ochish</a>
+                <a href="https://t.meqaldirgoch_edubot" target="_blank" class="btn">🚀 @qaldirgoch_edubot ni ochish</a>
             </div>
         </div>
         <div class="container" style="padding-top: 40px;">
@@ -114,9 +114,10 @@
             <h2 class="section-title" style="text-align: center;">🧮 Oylik budjet hisoblagichi</h2>
             <div class="calc-box">
                 <p style="margin-bottom: 14px; color: #475569;">Ijara yordami: <strong id="compText">220 000 so‘m</strong></p>
-                <div class="form-group"><label>Ijara to‘lovi (so‘m):</label><input type="number" id="rentInput" value="450000"></div>
-                <div class="form-group"><label>Yo‘l xarajati (so‘m):</label><input type="number" id="transInput" value="100000"></div>
-                <div class="form-group"><label>Ovqatlanish (so‘m):</label><input type="number" id="foodInput" value="600000"></div>
+                <div class="form-group"><label>Ijara to‘lovi (so‘m):</label><input type="number" id="rentInput" value="0" min="0" onfocus="if(this.value==='0') this.value=''"></div>
+                <div class="form-group"><label>Yo‘l xarajati (so‘m):</label><input type="number" id="transInput" value="0" min="0" onfocus="if(this.value==='0') this.value=''"></div>
+                <div class="form-group"><label>Ovqatlanish (so‘m):</label><input type="number" id="foodInput" value="0" min="0" onfocus="if(this.value==='0') this.value=''"></div>
+
                 <button class="btn" style="width: 100%;" onclick="calculateBudget()">Hisoblash</button>
                 <div class="calc-res" id="calcResult"></div>
             </div>
@@ -205,6 +206,10 @@
         res.style.display = "block";
         res.innerHTML = `<p>Jami: <b>${(rent + trans + food).toLocaleString()} so‘m</b></p><p>Kompensatsiya: <b style="color:var(--green);">-${comp.toLocaleString()} so‘m</b></p><hr style="margin:10px 0;"><p style="font-size:1.15rem;">Qoladigan xarajat: <b>${net.toLocaleString()} so‘m</b></p>`;
     }
+    ["rentInput", "transInput", "foodInput"].forEach(id => {
+    document.getElementById(id).addEventListener("input", calculateBudget);
+});
+
     renderData();
 </script>
 </body>
