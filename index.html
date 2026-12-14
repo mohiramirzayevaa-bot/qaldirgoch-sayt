@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Qaldirg‘och — Raqamli ekotizim</title>
+    <style>
+        :root { --bg-dark: #190d42; --grad: linear-gradient(135deg, #ff7e5f 0%, #dd2476 50%, #7f00ff 100%); --text-muted: #cbd5e1; --white: #ffffff; --green: #22c55e; --red: #ef4444; }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+        body { background-color: #f4f2ff; color: #1e1b4b; line-height: 1.6; min-height: 100vh; display: flex; flex-direction: column; }
+        main { flex: 1; }
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+        header { background: var(--bg-dark); border-bottom: 1px solid rgba(255,255,255,0.1); position: sticky; top: 0; z-index: 100; }
+        .nav { display: flex; justify-content: space-between; align-items: center; height: 72px; flex-wrap: wrap; gap: 10px; }
+        .logo { font-size: 1.45rem; font-weight: 800; color: var(--white); text-decoration: none; display: flex; align-items: center; gap: 10px; cursor: pointer; background: none; border: none; }
+        .logo-dot { width: 14px; height: 14px; border-radius: 50%; background: var(--grad); display: inline-block; }
+        .nav-actions { display: flex; gap: 10px; align-items: center; }
+        .city-btn { background: rgba(255,255,255,0.12); color: var(--white); border: 1px solid rgba(255,255,255,0.25); padding: 8px 14px; border-radius: 10px; font-weight: 600; cursor: pointer; }
+        .btn { display: inline-block; background: var(--grad); color: var(--white); padding: 11px 22px; border-radius: 12px; text-decoration: none; font-weight: 700; border: none; cursor: pointer; box-shadow: 0 4px 15px rgba(221, 36, 118, 0.35); font-size: 0.95rem; }
+        .back-btn { background: #e0e7ff; color: #312e81; border: none; padding: 9px 16px; border-radius: 10px; font-weight: 700; cursor: pointer; margin-bottom: 22px; display: inline-block; }
+        .hero { background: radial-gradient(circle at top right, #3b1c7a, var(--bg-dark)); color: var(--white); padding: 56px 0; text-align: center; }
+        .hero-badge { display: inline-block; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); padding: 6px 16px; border-radius: 20px; font-size: 0.85rem; margin-bottom: 16px; color: #f9a8d4; font-weight: 600; }
+        .hero h1 { font-size: 2.9rem; font-weight: 800; line-height: 1.15; margin-bottom: 14px; }
+        .hero-sub { font-size: 1.12rem; color: var(--text-muted); max-width: 680px; margin: 0 auto 24px; }
+        .page { display: none; padding: 44px 0; }
+        .page.active { display: block; }
+        .section-title { font-size: 1.65rem; margin-bottom: 22px; color: var(--bg-dark); font-weight: 800; }
+        .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+        .menu-card { background: var(--white); padding: 24px; border-radius: 18px; border: 1px solid #e0e7ff; box-shadow: 0 8px 24px rgba(25, 13, 66, 0.06); text-align: left; cursor: pointer; transition: 0.2s; }
+        .menu-card:hover { transform: translateY(-3px); border-color: #c4b5fd; }
+        .menu-icon { font-size: 1.8rem; margin-bottom: 8px; display: block; }
+        .menu-card h3 { font-size: 1.12rem; color: var(--bg-dark); margin-bottom: 6px; }
+        .menu-card p { font-size: 0.9rem; color: #475569; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px; }
+        .card { background: var(--white); padding: 25px; border-radius: 18px; box-shadow: 0 8px 25px rgba(25, 13, 66, 0.06); border: 1px solid #e0e7ff; }
+        .tag { display: inline-block; background: #dcfce7; color: #15803d; font-size: 0.8rem; font-weight: 700; padding: 4px 12px; border-radius: 8px; margin-bottom: 10px; }
+        .price { font-size: 1.35rem; font-weight: 800; color: #6d28d9; margin: 10px 0; }
+        .checks { list-style: none; margin: 12px 0 20px; font-size: 0.94rem; }
+        .checks li { margin-bottom: 6px; }
+        .calc-box { background: var(--white); padding: 30px; border-radius: 20px; max-width: 560px; margin: 0 auto; box-shadow: 0 10px 30px rgba(25, 13, 66, 0.08); border: 1px solid #e0e7ff; }
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; font-weight: 600; margin-bottom: 6px; }
+        .form-group input { width: 100%; padding: 11px 14px; border: 1.5px solid #cbd5e1; border-radius: 10px; font-size: 1rem; }
+        .calc-res { margin-top: 20px; padding: 18px; background: #f5f3ff; border: 1.5px solid #c4b5fd; border-radius: 12px; display: none; }
+        .sos-bar { background: #fef2f2; border: 1px solid #fecaca; padding: 18px; border-radius: 14px; margin-top: 18px; }
+        .sos-bar h3 { color: var(--red); margin-bottom: 6px; }
+        footer { background: var(--bg-dark); color: var(--text-muted); padding: 32px 0; text-align: center; margin-top: 40px; }
+        footer a { color: #f472b6; text-decoration: none; font-weight: 600; }
+    </style>
+</head>
+<body>
+<header>
+    <div class="container nav">
+        <button class="logo" onclick="openPage('home')"><span class="logo-dot"></span> Qaldirg‘och</button>
+        <div class="nav-actions">
+            <button class="city-btn" onclick="toggleCity()" id="cityBtn">📍 Hudud: Andijon (Pilot)</button>
+            <a href="https://t.me" target="_blank" class="btn">Telegram Bot</a>
+        </div>
+    </div>
+</header>
+<main>
+    <section id="page-home" class="page active" style="padding-top: 0;">
+        <div class="hero">
+            <div class="container">
+                <span class="hero-badge">Talaba qizlar uchun raqamli ekotizim</span>
+                <h1>Qaldirg‘och</h1>
+                <p class="hero-sub">Xavfsiz turar joy, kovorking va kutubxonalar, xarajat kalkulyatori hamda birinchi 30 kunlik moslashuv yo‘riqnomasi.</p>
+                <a href="https://t.me" target="_blank" class="btn">🚀 @qaldirgoch_edubot ni ochish</a>
+            </div>
+        </div>
+        <div class="container" style="padding-top: 40px;">
+            <h2 class="section-title">Kerakli bo‘limni tanlang</h2>
+            <div class="menu-grid">
+                <button class="menu-card" onclick="openPage('houses')">
+                    <span class="menu-icon">🏠</span>
+                    <h3>Tekshirilgan turar joylar</h3>
+                    <p>Xavfsizlik mezonlari va rasmiy shartnomali uylar ro‘yxati.</p>
+                </button>
+                <button class="menu-card" onclick="openPage('spots')">
+                    <span class="menu-icon">📚</span>
+                    <h3>Kovorking va kutubxonalar</h3>
+                    <p>Universitet yaqinidagi tinch o‘quv zonalari va xarita.</p>
+                </button>
+                <button class="menu-card" onclick="openPage('calc')">
+                    <span class="menu-icon">🧮</span>
+                    <h3>Oylik xarajat kalkulyatori</h3>
+                    <p>Ijara kompensatsiyasi bilan oylik budjetni hisoblash.</p>
+                </button>
+                <button class="menu-card" onclick="openPage('guide')">
+                    <span class="menu-icon">📅</span>
+                    <h3>Birinchi 30 kun va qo‘llanma</h3>
+                    <p>Hujjatlar ro‘yxati, muddatlar va SOS raqamlar.</p>
+                </button>
+            </div>
+        </div>
+    </section>
+    <section id="page-houses" class="page">
+        <div class="container">
+            <button class="back-btn" onclick="openPage('home')">⬅️ Bosh sahifaga qaytish</button>
+            <h2 class="section-title">🏠 Tekshirilgan turar joylar (<span id="houseCityLabel">Andijon</span>)</h2>
+            <div class="grid" id="housesContainer"></div>
+        </div>
+    </section>
+    <section id="page-spots" class="page">
+        <div class="container">
+            <button class="back-btn" onclick="openPage('home')">⬅️ Bosh sahifaga qaytish</button>
+            <h2 class="section-title">📚 Kovorking va kutubxonalar (<span id="spotCityLabel">Andijon</span>)</h2>
+            <div class="grid" id="spotsContainer"></div>
+        </div>
+    </section>
+    <section id="page-calc" class="page">
+        <div class="container">
+            <button class="back-btn" onclick="openPage('home')">⬅️ Bosh sahifaga qaytish</button>
+            <h2 class="section-title" style="text-align: center;">🧮 Oylik budjet hisoblagichi</h2>
+            <div class="calc-box">
+                <p style="margin-bottom: 14px; color: #475569;">Ijara yordami: <strong id="compText">220 000 so‘m</strong></p>
+                <div class="form-group"><label>Ijara to‘lovi (so‘m):</label><input type="number" id="rentInput" value="450000"></div>
+                <div class="form-group"><label>Yo‘l xarajati (so‘m):</label><input type="number" id="transInput" value="100000"></div>
+                <div class="form-group"><label>Ovqatlanish (so‘m):</label><input type="number" id="foodInput" value="600000"></div>
+                <button class="btn" style="width: 100%;" onclick="calculateBudget()">Hisoblash</button>
+                <div class="calc-res" id="calcResult"></div>
+            </div>
+        </div>
+    </section>
+    <section id="page-guide" class="page">
+        <div class="container">
+            <button class="back-btn" onclick="openPage('home')">⬅️ Bosh sahifaga qaytish</button>
+            <div class="grid">
+                <div class="card">
+                    <h3>📅 Dastlabki 30 kun tartibi</h3>
+                    <ul class="checks" style="margin-top: 14px;">
+                        <li>1–5-kun: yotoqxona uchun onlayn ariza (my.gov.uz).</li>
+                        <li>5–10-kun: soliq saytida ijara shartnomasi.</li>
+                        <li>10–15-kun: oylik kompensatsiya so‘rovi.</li>
+                        <li>15–30-kun: talabalik kartasi va kutubxona a’zoligi.</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>🎓 Kerakli hujjatlar va yordam</h3>
+                    <p style="font-size: 0.94rem; margin: 12px 0;">Shaxsiy hujjat, o‘qishga qabul buyrug‘i, 3x4 suratlar va tibbiy ma’lumotnoma talab qilinadi.</p>
+                    <p style="font-size: 0.94rem; margin-bottom: 12px;">Savollar bo‘yicha tyutor, registrator yoki xotin-qizlar maslahatchisiga murojaat qilinadi.</p>
+                    <div class="sos-bar">
+                        <h3>🚨 Favqulodda aloqa</h3>
+                        <p style="font-size: 0.92rem;">Qutqaruv: <b>112</b> | Ichki ishlar: <b>102</b> | Ishonch: <b>1146</b></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+<footer>
+    <div class="container">
+        <p><strong>🕊 Qaldirg‘och</strong> — talaba qizlar uchun moslashuv platformasi</p>
+        <p style="margin-top: 8px;">Telegram bot: <a href="https://t.me" target="_blank">@qaldirgoch_edubot</a></p>
+    </div>
+</footer>
+<script>
+    let currentCity = "andijon";
+    const BOT_URL = "https://t.me";
+    const HOUSES = {
+        andijon: [
+            { id: "AN-01", title: "Bobur shohko‘chasi hududi", walk: "O‘qish joyigacha 12 daqiqa", price: "450 000", rooms: "2 ta bo‘sh joy", host: "Oilaviy uy", checks: ["Domofon mavjud", "Ko‘cha yorug‘", "Rasmiy shartnoma", "Internet bor"], verified: "20.11.2026" },
+            { id: "AN-02", title: "Universitet ko‘chasi hududi", walk: "Asosiy binogacha 8 daqiqa", price: "500 000", rooms: "3 ta bo‘sh joy", host: "Alohida xonadon", checks: ["Temir eshik", "Oila qo‘shnilar", "Kompensatsiyaga mos", "Kir yuvish texnikasi"], verified: "21.11.2026" }
+        ],
+        toshkent: [
+            { id: "TSH-01", title: "Olmazor tumani hududi", walk: "Metrogacha 7 daqiqa", price: "1 100 000", rooms: "2 ta bo‘sh joy", host: "Alohida kirishli uy", checks: ["Yorug‘ hovli", "Kompensatsiyaga mos", "Kutubxona yaqin"], verified: "22.11.2026" }
+        ]
+    };
+    const STUDY_SPOTS = {
+        andijon: [
+            { uni: "ADChTI", place: "Digital City kovorkingi", desc: "Tezkor internet va dars tayyorlash xonasi.", lat: 40.7686, lon: 72.3508 },
+            { uni: "ADU", place: "Axborot-resurs markazi", desc: "Bepul o‘quv zali va tinch muhit.", lat: 40.7661, lon: 72.3562 },
+            { uni: "ADPI", place: "Bobur viloyat kutubxonasi", desc: "Keng o‘quv zallari va internet.", lat: 40.7833, lon: 72.3442 }
+        ],
+        toshkent: [
+            { uni: "JIDU", place: "Kutubxona va Ground Zero", desc: "Dars qilish uchun qulay kovorking.", lat: 41.3264, lon: 69.3283 },
+            { uni: "O‘zDJTU", place: "Ochiq fondli o‘quv zali", desc: "Tinch mutolaa va til xonalari.", lat: 41.2981, lon: 69.1884 },
+            { uni: "O‘zMU", place: "Ilmiy kutubxona", desc: "Metro yonida bepul internetli zal.", lat: 41.3489, lon: 69.2056 },
+            { uni: "TDYU", place: "Kovorking va Milliy kutubxona", desc: "Keng ish joylari va boy fond.", lat: 41.3123, lon: 69.2787 },
+            { uni: "TATU", place: "AKM va C-Space", desc: "IT yo‘nalishi uchun qulay muhit.", lat: 41.3409, lon: 69.2867 }
+        ]
+    };
+    function openPage(name) {
+        document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+        document.getElementById("page-" + name).classList.add("active");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    function renderData() {
+        const label = currentCity === "andijon" ? "Andijon" : "Toshkent";
+        document.getElementById("cityBtn").innerText = "📍 " + label + " (Almashtirish)";
+        document.getElementById("houseCityLabel").innerText = label;
+        document.getElementById("spotCityLabel").innerText = label;
+        document.getElementById("compText").innerText = currentCity === "andijon" ? "220 000 so‘m" : "440 000 so‘m";
+        document.getElementById("housesContainer").innerHTML = HOUSES[currentCity].map(h => `<div class="card"><span class="tag">Tekshirilgan: ${h.verified} [${h.id}]</span><h3>${h.title}</h3><p style="font-size:0.9rem;color:#475569;margin-top:6px;">${h.walk} · ${h.rooms}</p><div class="price">${h.price} so‘m / oy</div><p style="font-size:0.92rem;">Turi: <b>${h.host}</b></p><ul class="checks">${h.checks.map(c => `<li>✓ ${c}</li>`).join("")}</ul><a href="${BOT_URL}" target="_blank" class="btn" style="width:100%;text-align:center;">Bot orqali murojaat</a></div>`).join("");
+        document.getElementById("spotsContainer").innerHTML = STUDY_SPOTS[currentCity].map(s => `<div class="card"><span class="tag" style="background:#e0e7ff;color:#4338ca;">${s.uni}</span><h3>${s.place}</h3><p style="font-size:0.94rem;color:#475569;margin:10px 0 16px;">${s.desc}</p><a href="https://google.com{s.lat},${s.lon}" target="_blank" class="btn">Xaritada ochish</a></div>`).join("");
+    }
+    function toggleCity() { currentCity = currentCity === "andijon" ? "toshkent" : "andijon"; renderData(); }
+    function calculateBudget() {
+        const rent = Number(document.getElementById("rentInput").value) || 0;
+        const trans = Number(document.getElementById("transInput").value) || 0;
+        const food = Number(document.getElementById("foodInput").value) || 0;
+        const comp = currentCity === "andijon" ? 220000 : 440000;
+        const net = Math.max(0, (rent + trans + food) - comp);
+        const res = document.getElementById("calcResult");
+        res.style.display = "block";
+        res.innerHTML = `<p>Jami: <b>${(rent + trans + food).toLocaleString()} so‘m</b></p><p>Kompensatsiya: <b style="color:var(--green);">-${comp.toLocaleString()} so‘m</b></p><hr style="margin:10px 0;"><p style="font-size:1.15rem;">Qoladigan xarajat: <b>${net.toLocaleString()} so‘m</b></p>`;
+    }
+    renderData();
+</script>
+</body>
+</html>
